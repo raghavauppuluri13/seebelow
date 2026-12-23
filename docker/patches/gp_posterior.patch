@@ -1,0 +1,22 @@
+diff --git a/seebelow/algorithms/gp.py b/seebelow/algorithms/gp.py
+index b56843b..d739c0b 100644
+--- a/seebelow/algorithms/gp.py
++++ b/seebelow/algorithms/gp.py
+@@ -52,7 +52,7 @@ def gp_posterior(X_s: np.ndarray, X, y, kernel, noise_var=0.01):
+     K_s_x = K_s_x[..., np.newaxis]
+     # print("K_s_x", K_s_x.shape)
+ 
+-    beta = np.einsum("ijk,jj->ijk", K_s_x, np.linalg.inv(K))
++    beta = np.einsum("ijk,jl->ilk", K_s_x, np.linalg.inv(K))
+     # print("beta", beta.shape)
+ 
+     k_ss = kernel(X_s, X_s)
+@@ -60,7 +60,7 @@ def gp_posterior(X_s: np.ndarray, X, y, kernel, noise_var=0.01):
+ 
+     # these are dot products
+     posterior_mean = np.einsum("ijk,jk->ik", beta, y)
+-    posterior_std = k_ss + np.einsum("ijk,ijk->ik", beta, K_s_x)
++    posterior_std = k_ss - np.einsum("ijk,ijk->ik", beta, K_s_x)
+ 
+     # print("posterior_mean", posterior_mean.shape)
+     # print("posterior_std", posterior_std.shape)
