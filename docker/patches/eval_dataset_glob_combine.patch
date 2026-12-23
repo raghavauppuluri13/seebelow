@@ -1,0 +1,24 @@
+diff --git a/scripts/eval_dataset.py b/scripts/eval_dataset.py
+index ccc3984..36e69bb 100644
+--- a/scripts/eval_dataset.py
++++ b/scripts/eval_dataset.py
+@@ -295,8 +295,8 @@ def main(dataset_path, use_glob, combine, tumor, use_rerun, use_cached_bbox_gt,
+         O_p_top = np.einsum("ijk->ik", timeseries[top_t]["O_p_EE"])
+         O_q_top = np.einsum("ijk->ik", timeseries[top_t]["O_q_EE"])
+         vecs_top = np.zeros_like(O_p_top)
+-        for i in range(len(O_q_top)):
+-            vecs_top[i, :] = quat2mat(O_q_top[i].flatten())[:3, 2]  # zaxis is vector direction
++        for k in range(len(O_q_top)):
++            vecs_top[k, :] = quat2mat(O_q_top[k].flatten())[:3, 2]  # zaxis is vector direction
+ 
+         O_p_surf_t = np.where(np.diff(timeseries[:]["palp_id"], axis=0) == 1)[0]
+         O_p_surf = np.einsum("ijk->ik", timeseries[O_p_surf_t]["O_p_EE"])
+@@ -449,7 +449,7 @@ def main(dataset_path, use_glob, combine, tumor, use_rerun, use_cached_bbox_gt,
+             combined_mesh_roi = mesh2polyroi(combined_mesh,
+                                              polybox_pts=EVAL_CROP[tumor],
+                                              return_mesh=True)
+-            ground_truth_mesh_scan = gt_tumors_scan_mesh[i]
++            ground_truth_mesh_scan = gt_tumors_mesh[tumor]
+             o3d.visualization.draw_geometries([combined_mesh_roi])
+             fscore = compute_f_score(ground_truth_mesh_scan, combined_mesh_roi)
+             print(f"Combined F-score for all experiments {tumor}: {fscore}")
